@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import { useCabinetSession } from "@/lib/hooks/use-cabinet-session";
 import { addCompanyHref, registerHref } from "@/lib/auth/session";
+import { HomeArrowIcon } from "@/components/home/home-arrow-icon";
 import styles from "./how-it-works-figma.module.css";
 
 const roles = [
@@ -16,9 +17,8 @@ const roles = [
     title: "Заказчикам",
     description: "Экспонентам и компаниям, которым нужен стенд, услуги к мероприятию или место на выставке.",
     image: "/how-it-works/role-detail-customer-exact.svg",
-    cardImage: "/how-it-works/role-card-customer.svg",
-    cardArrow: "/how-it-works/role-card-customer-arrow.svg",
-    flat: "/how-it-works/role-tab-customer-exact.svg",
+    cardImage: "/how-it-works/role-card-3d-customer.png",
+    detailImage: "/how-it-works/role-card-3d-customer.png",
     color: "#28b5b3",
     linkColor: "#1a7d7b",
     softColor: "#eaf8f7",
@@ -38,9 +38,8 @@ const roles = [
     title: "Исполнителям",
     description: "Застройщикам стендов и подрядчикам выставочных услуг.",
     image: "/how-it-works/role-detail-contractor-exact.svg",
-    cardImage: "/how-it-works/role-card-contractor.svg",
-    cardArrow: "/how-it-works/role-card-contractor-arrow.svg",
-    flat: "/how-it-works/role-tab-contractor-exact.svg",
+    cardImage: "/how-it-works/role-card-3d-contractor.png",
+    detailImage: "/how-it-works/role-card-3d-contractor.png",
     color: "#0aaee4",
     linkColor: "#0a7ba3",
     softColor: "#e7f7fc",
@@ -61,9 +60,8 @@ const roles = [
     title: "Организаторам",
     description: "Организаторам выставок, форумов и конференций.",
     image: "/how-it-works/role-detail-organizer-exact.svg",
-    cardImage: "/how-it-works/role-card-organizer.svg",
-    cardArrow: "/how-it-works/role-card-organizer-arrow.svg",
-    flat: "/how-it-works/role-tab-organizer-exact.svg",
+    cardImage: "/how-it-works/role-card-3d-organizer.png",
+    detailImage: "/how-it-works/role-card-3d-organizer.png",
     color: "#2939eb",
     linkColor: "#2939eb",
     softColor: "#eaebfd",
@@ -83,9 +81,8 @@ const roles = [
     title: "Площадкам",
     description: "Выставочным центрам, павильонам и залам.",
     image: "/how-it-works/role-detail-venue-exact.svg",
-    cardImage: "/how-it-works/role-card-venue.svg",
-    cardArrow: "/how-it-works/role-card-venue-arrow.svg",
-    flat: "/how-it-works/role-tab-venue-exact.svg",
+    cardImage: "/how-it-works/role-card-3d-venue.png",
+    detailImage: "/how-it-works/role-card-3d-venue.png",
     color: "#683bd9",
     linkColor: "#683bd9",
     softColor: "#f0ebfb",
@@ -156,6 +153,20 @@ const faqCategories = [
   ["documents", "Документы"],
   ["organizers", "Организаторам и площадкам"],
 ] as const;
+
+function LinkChevron() {
+  return (
+    <svg aria-hidden="true" fill="none" height={20} viewBox="0 0 20 20" width={20}>
+      <path
+        d="M5 7.5L10 12.5L15 7.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
 
 function SectionTitle({
   eyebrow,
@@ -769,7 +780,7 @@ export function HowItWorksFigmaPage() {
                 </span>
                 <span className={styles.roleCardLink}>
                   Порядок работы
-                  <img src={role.cardArrow} alt="" width={14} height={14} />
+                  <LinkChevron />
                 </span>
               </button>
             ))}
@@ -877,7 +888,7 @@ export function HowItWorksFigmaPage() {
                       type="button"
                     >
                       Написать менеджеру
-                      <img src="/how-it-works/mobile-toc-manager-arrow.svg" alt="" width={14} height={14} />
+                      <HomeArrowIcon />
                     </button>
                   </div>
                 </div>,
@@ -940,6 +951,7 @@ export function HowItWorksFigmaPage() {
             <p>Менеджер поможет с регистрацией, ЭДО, оплатой и спорными ситуациями.</p>
             <button type="button" onClick={() => openContactModal()}>
               Написать менеджеру
+              <HomeArrowIcon />
             </button>
           </div>
         </aside>
@@ -964,7 +976,7 @@ export function HowItWorksFigmaPage() {
                   <span className={styles.stepCopy}><strong>{title}</strong><small>{text}</small></span>
                   <a href={href}>
                     {action}
-                    <img src="/how-it-works/service-step-arrow-exact.svg" alt="" width={14} height={14} />
+                    <LinkChevron />
                   </a>
                 </div>
               ))}
@@ -1084,13 +1096,6 @@ export function HowItWorksFigmaPage() {
                   style={{ "--role-color": role.color } as CSSProperties}
                   type="button"
                 >
-                  <img
-                    alt=""
-                    className={styles.roleTabIcon}
-                    height={20}
-                    src={role.flat}
-                    width={20}
-                  />
                   {role.title}
                 </button>
               ))}
@@ -1104,7 +1109,7 @@ export function HowItWorksFigmaPage() {
               } as CSSProperties}
             >
               <header className={styles.roleDetailHeader}>
-                <img src={currentRole.cardImage} alt="" height={48} width={48} />
+                <img src={currentRole.detailImage} alt="" height={48} width={48} />
                 <div>
                   <h3>{currentRole.title}</h3>
                   <p>{currentRole.description}</p>
@@ -1153,7 +1158,7 @@ export function HowItWorksFigmaPage() {
                 </Link>
                 <Link className={styles.roleSecondaryButton} href={currentRole.secondaryHref}>
                   {currentRole.secondaryLabel}
-                  <img src="/how-it-works/role-detail-arrow-exact.svg" alt="" width={14} height={14} />
+                  <HomeArrowIcon />
                 </Link>
               </div>
             </div>
@@ -1195,7 +1200,7 @@ export function HowItWorksFigmaPage() {
                 </div>
                 <Link href="/services">
                   Перейти в каталог услуг
-                  <img src="/how-it-works/order-catalog-arrow-exact.svg" alt="" width={14} height={14} />
+                  <HomeArrowIcon />
                 </Link>
               </article>
             </div>
@@ -1203,7 +1208,7 @@ export function HowItWorksFigmaPage() {
             <div className={styles.orderTypes}>
               {[
                 {
-                  image: "/how-it-works/order-open.svg",
+                  image: "/how-it-works/order-3d-open.png",
                   title: "Открытый запрос",
                   fields: [
                     ["Кто видит", "Все подходящие исполнители"],
@@ -1212,7 +1217,7 @@ export function HowItWorksFigmaPage() {
                   ],
                 },
                 {
-                  image: "/how-it-works/order-closed.svg",
+                  image: "/how-it-works/order-3d-closed.png",
                   title: "Закрытый запрос",
                   fields: [
                     ["Кто видит", "Только приглашённые исполнители"],
@@ -1221,7 +1226,7 @@ export function HowItWorksFigmaPage() {
                   ],
                 },
                 {
-                  image: "/how-it-works/order-urgent.svg",
+                  image: "/how-it-works/order-3d-urgent.png",
                   title: "Срочная сделка",
                   fields: [
                     ["Кто видит", "До 10 подходящих исполнителей"],
@@ -1444,6 +1449,7 @@ export function HowItWorksFigmaPage() {
               <p>Сомневаетесь, нужен ли спор? Напишите менеджеру — подскажем, что делать.</p>
               <button type="button" onClick={() => openContactModal("dispute")}>
                 Написать менеджеру
+                <HomeArrowIcon />
               </button>
             </div>
           </section>
@@ -1524,19 +1530,21 @@ export function HowItWorksFigmaPage() {
         />
       </Modal>
 
-      <section className={styles.bottomCta}>
-        <div>
-          <h2>Начните с регистрации компании</h2>
-          <p>Понадобятся ИНН и подключённый ЭДО. Заявление подпишет руководитель или сотрудник с доверенностью.</p>
-          <div className={styles.bottomCtaActions}>
-            <Link href="/auth/register">Зарегистрироваться</Link>
-            <Link href="/orders/new">
-              Разместить заказ
-              <img src="/how-it-works/bottom-cta-arrow-exact.svg" alt="" width={14} height={14} />
-            </Link>
+      <div className={styles.container}>
+        <section className={styles.bottomCta}>
+          <div>
+            <h2>Начните с регистрации компании</h2>
+            <p>Понадобятся ИНН и подключённый ЭДО. Заявление подпишет руководитель или сотрудник с доверенностью.</p>
+            <div className={styles.bottomCtaActions}>
+              <Link href="/auth/register">Зарегистрироваться</Link>
+              <Link href="/orders/new">
+                Разместить заказ
+                <HomeArrowIcon />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

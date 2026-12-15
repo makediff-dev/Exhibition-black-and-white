@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   DashboardStatCard,
@@ -11,7 +10,8 @@ import {
 } from "@/components/account/dashboard-stat-card";
 import { OrganizerEventsCarousel } from "@/components/organizer/organizer-events-carousel";
 import { SEED_EVENT_ORDERS, SEED_EVENTS } from "@/data/mocks/seed";
-import { usePrototypeStore } from "@/lib/store";
+import { useAuthStore, usePrototypeStore } from "@/lib/store";
+import { countCabinetOpenInvoices } from "@/lib/state/lifecycle-metrics";
 
 interface Props {
   organizerId?: string;
@@ -23,7 +23,8 @@ function isOrganizerEventOrder(order: (typeof SEED_EVENT_ORDERS)[number], organi
 }
 
 export function OrganizerDashboardSection({ organizerId = "user-organizer" }: Props) {
-  const { payments } = usePrototypeStore();
+  const user = useAuthStore((state) => state.user);
+  const { payments, deals } = usePrototypeStore();
 
   const organizerEvents = SEED_EVENTS.filter((event) => event.organizerId === organizerId);
 
@@ -35,18 +36,21 @@ export function OrganizerDashboardSection({ organizerId = "user-organizer" }: Pr
   const incomingOrders = organizerOrders.filter((order) => order.direction === "incoming").length;
   const outgoingOrders = organizerOrders.filter((order) => order.direction === "outgoing").length;
 
-  const organizerPayments = useMemo(
-    () => payments.filter((payment) => payment.organizerId === organizerId),
-    [payments, organizerId]
+  const incomingInvoices = countCabinetOpenInvoices(
+    payments,
+    deals,
+    user,
+    "organizer",
+    "incoming"
   );
 
-  const incomingInvoices = organizerPayments.filter(
-    (payment) => payment.direction === "incoming" && payment.status === "pending"
-  ).length;
-
-  const outgoingInvoices = organizerPayments.filter(
-    (payment) => payment.direction === "outgoing" && payment.status === "pending"
-  ).length;
+  const outgoingInvoices = countCabinetOpenInvoices(
+    payments,
+    deals,
+    user,
+    "organizer",
+    "outgoing"
+  );
 
   return (
     <div className="space-y-6 w-full">
@@ -79,9 +83,9 @@ export function OrganizerDashboardSection({ organizerId = "user-organizer" }: Pr
       </DashboardStatsGrid>
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/account/organizer/create-event" className="w-full sm:w-auto">
-          <Button size="sm" className="w-full sm:w-auto">Создать мероприятие</Button>
-        </Link>
+        <ButtonLink href="/account/organizer/create-event" size="sm" className="w-full sm:w-auto">
+          Создать мероприятие
+        </ButtonLink>
       </div>
 
       <OrganizerEventsCarousel organizerId={organizerId} />

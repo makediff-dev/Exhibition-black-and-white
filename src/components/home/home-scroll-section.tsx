@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Children,
   cloneElement,
@@ -15,6 +14,7 @@ import { cn } from "@/lib/utils/cn";
 import { useFitCardCount } from "@/hooks/use-fit-card-count";
 import { useIsMobile } from "@/hooks/use-is-mobile";
 import { useShowMore } from "@/hooks/use-show-more";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HomeShowMoreActions } from "./home-show-more-button";
 import { HomeCardsFilters } from "./home-cards-filters";
 import type { HomeFilterPreset } from "./home-filter-presets";

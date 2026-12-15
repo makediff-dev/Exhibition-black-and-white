@@ -1,6 +1,6 @@
-import { getNavForRole } from "@/constants/nav-menus";
-import type { MessageThread, UserRole } from "@/data/types";
-import { getPublicEntityHref, getThreadContextRef } from "@/lib/domain/entity-ref";
+import { getNavForRole } from "../../constants/nav-menus.ts";
+import type { MessageThread, UserRole } from "../../data/types/index.ts";
+import { getPublicEntityHref, getThreadContextRef } from "../domain/entity-ref.ts";
 
 const ACCOUNT_ROLES: UserRole[] = ["customer", "contractor", "venue", "organizer"];
 
@@ -27,6 +27,8 @@ export function keepsCabinetSidebar(from: string | null, role?: string | null) {
 export function getCabinetBackHref(from: string | null, fallback: string, role?: string | null) {
   if (from === "messages") return "/messages";
   if (from === "requests") return "/requests";
+  if (from === "create-event") return "/account/organizer/create-event";
+  if (from === "edit-event") return "/account/organizer/events";
   if (from === "dashboard" && role && ACCOUNT_ROLES.includes(role as UserRole)) {
     return `/account/${role}`;
   }
@@ -82,7 +84,14 @@ export function resolveMessageRelatedHref(
     }
   }
 
-  if (type === "booking" && role && ACCOUNT_ROLES.includes(role)) {
+  if (type === "order" && id) {
+    if (role === "venue" || role === "organizer") {
+      return `/account/${role}/orders`;
+    }
+    return `/orders/${encodeURIComponent(id)}`;
+  }
+
+  if (type === "booking" && (role === "venue" || role === "organizer")) {
     const bookingId = bookingIdFromThread(thread);
     if (bookingId) {
       return `/account/${role}/bookings/${encodeURIComponent(bookingId)}`;

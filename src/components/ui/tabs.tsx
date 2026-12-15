@@ -33,7 +33,11 @@ export function Tabs({ tabs, activeTab, onChange, className, variant = "underlin
       event.key === "ArrowRight"
         ? (index + 1) % tabs.length
         : (index - 1 + tabs.length) % tabs.length;
-    onChange(tabs[nextIndex].id);
+    const nextId = tabs[nextIndex].id;
+    onChange(nextId);
+    requestAnimationFrame(() => {
+      listRef.current?.querySelector<HTMLElement>(`[data-tab-id="${nextId}"]`)?.focus();
+    });
   };
 
   if (variant === "pills") {
@@ -45,10 +49,14 @@ export function Tabs({ tabs, activeTab, onChange, className, variant = "underlin
           return (
             <button
               key={tab.id}
+              id={`tab-${tab.id}`}
               type="button"
               role="tab"
+              tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
+              aria-controls={`tabpanel-${tab.id}`}
               onClick={() => onChange(tab.id)}
+              data-tab-id={tab.id}
               data-tab-active={isActive ? "true" : undefined}
               className={cn(
                 "rounded-full border px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
@@ -79,10 +87,14 @@ export function Tabs({ tabs, activeTab, onChange, className, variant = "underlin
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            id={`tab-${tab.id}`}
             type="button"
             role="tab"
+            tabIndex={activeTab === tab.id ? 0 : -1}
             aria-selected={activeTab === tab.id}
+            aria-controls={`tabpanel-${tab.id}`}
             onClick={() => onChange(tab.id)}
+            data-tab-id={tab.id}
             data-tab-active={activeTab === tab.id ? "true" : undefined}
             className={cn(
               "px-4 py-2 text-sm font-medium whitespace-nowrap border-b-2 -mb-px transition-colors",

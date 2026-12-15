@@ -199,7 +199,11 @@ export function OrganizerPaymentsPanel({ organizerId = "user-organizer" }: Props
       </div>
 
       <Tabs tabs={PAYMENT_TABS} activeTab={activeTab} onChange={setActiveTab} className="mb-6" />
-
+      <div
+        role="tabpanel"
+        id={`tabpanel-${activeTab}`}
+        aria-labelledby={`tab-${activeTab}`}
+      >
       {(activeTab === "payable" || activeTab === "receivable") && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 max-w-3xl">
           <Select
@@ -345,6 +349,7 @@ export function OrganizerPaymentsPanel({ organizerId = "user-organizer" }: Props
           })}
         </div>
       )}
+      </div>
     </>
   );
 }

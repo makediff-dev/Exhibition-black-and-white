@@ -327,6 +327,37 @@ export function OrganizerEventFormSection({
     router.push("/account/organizer/venues");
   };
 
+  const handlePreview = () => {
+    if (eventIssues.length > 0) {
+      showToast("Исправьте ошибки формы перед публикацией", "error");
+      return;
+    }
+    const industryLabel =
+      INDUSTRY_OPTIONS.find((option) => option.value === form.industry)?.label ?? form.industry;
+    const venue = VENUE_CATALOG.find((item) => item.id === form.venueId);
+    const previewId = organizerEventDraft?.id ?? existingEvent?.id ?? `event-preview-${Date.now()}`;
+    const snapshot: Event = {
+      id: previewId,
+      title: form.title.trim(),
+      city: form.city,
+      venue: venue?.shortName ?? form.city,
+      venueId: form.venueId || "venue-1",
+      startDate: form.startDate,
+      endDate: form.endDate,
+      category: form.category,
+      industry: industryLabel,
+      description: form.description,
+      participationTerms: form.participationTerms,
+      bookingAvailable: false,
+      okvedTags: existingEvent?.okvedTags ?? [],
+      organizerId: existingEvent?.organizerId ?? "user-organizer",
+      relatedServiceIds: existingEvent?.relatedServiceIds ?? [],
+    };
+    sessionStorage.setItem("organizer-event-preview", JSON.stringify(snapshot));
+    const from = mode === "create" ? "create-event" : "edit-event";
+    router.push(`/events/${encodeURIComponent(previewId)}?preview=1&from=${from}`);
+  };
+
   const handlePublish = () => {
     if (eventIssues.length > 0) {
       showToast("Исправьте ошибки формы перед публикацией", "error");
@@ -634,7 +665,7 @@ export function OrganizerEventFormSection({
           <Button variant="outline" onClick={handleSaveDraft}>
             Сохранить черновик
           </Button>
-          <Button variant="outline" onClick={() => showToast("Предпросмотр")}>
+          <Button variant="outline" onClick={handlePreview}>
             Предпросмотр
           </Button>
           <div className="space-y-1">

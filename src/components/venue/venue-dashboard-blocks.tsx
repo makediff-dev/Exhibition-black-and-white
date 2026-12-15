@@ -26,16 +26,10 @@ import { getInquiryLifecycleCode, getInquiryStatus } from "@/lib/state/inquiry-m
 import { formatPrice, formatShortDate } from "@/lib/utils/formatters";
 import { cn } from "@/lib/utils/cn";
 import {
+  getEventOrderLifecycleCode,
   getOrderCounterparty,
   getOrderNextStep,
 } from "@/lib/utils/order-presentation";
-
-const ACTION_ORDER_STATUSES = new Set([
-  "pending",
-  "in_progress",
-  "negotiation",
-  "awaiting_payment",
-]);
 
 const SERVICE_ORDER_TYPES = new Set<EventOrder["type"]>([
   "venue_service",
@@ -76,17 +70,22 @@ export function VenueDashboardServiceAlerts({ venueId }: VenueDashboardServiceAl
 
   const serviceOrders = useMemo(
     () =>
-      SEED_EVENT_ORDERS.filter(
-        (order) =>
-          order.venueId === venueId &&
-          SERVICE_ORDER_TYPES.has(order.type) &&
-          ACTION_ORDER_STATUSES.has(order.status) &&
-          canReadEventOrder(user, order, deals, SEED_EVENTS).allowed
-      ).sort((a, b) => {
+      SEED_EVENT_ORDERS.filter((order) => {
+          const event = SEED_EVENTS.find((item) => item.id === order.eventId);
+          const lifecycle = getEventOrderLifecycleCode(order, event);
+          const nextStep = getOrderNextStep(order, role, event);
+          return (
+            order.venueId === venueId &&
+            SERVICE_ORDER_TYPES.has(order.type) &&
+            lifecycle !== "completed" &&
+            nextStep !== "Действий не требуется" &&
+            canReadEventOrder(user, order, deals, SEED_EVENTS).allowed
+          );
+        }).sort((a, b) => {
         const priorityWeight = { high: 0, medium: 1, normal: 2 };
         return priorityWeight[a.priority] - priorityWeight[b.priority];
       }),
-    [venueId, user, deals]
+    [venueId, user, deals, role]
   );
 
   const actionNotifications = useMemo(
@@ -119,7 +118,16 @@ export function VenueDashboardServiceAlerts({ venueId }: VenueDashboardServiceAl
 
       <div className="catalog-cards-grid catalog-cards-grid--projects">
         {serviceOrders.map((order) => {
-          const highlighted = actionNotifications.some((item) => item.eventId === order.eventId);
+          const nextStep = getOrderNextStep(
+            order,
+            role,
+            SEED_EVENTS.find((item) => item.id === order.eventId)
+          );
+          const highlighted =
+            nextStep !== "Действий не требуется" &&
+            actionNotifications.some(
+              (item) => item.eventId === order.eventId && item.link?.includes("orders")
+            );
           const eventTitle = getEventTitle(order.eventId);
 
           return (

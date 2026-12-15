@@ -116,8 +116,6 @@ export function HeaderSearch({ className, onNavigate, compact = false }: HeaderS
             enterKeyHint="search"
             autoComplete="off"
             aria-label={PLATFORM_SEARCH_LABEL}
-            aria-expanded={showDropdown}
-            aria-autocomplete="list"
             className={styles.input}
           />
         </div>

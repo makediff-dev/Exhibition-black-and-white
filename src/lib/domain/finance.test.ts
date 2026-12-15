@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEMO_USERS, SEED_PAYMENTS } from "../../data/mocks/seed.ts";
+import { DEMO_USERS, SEED_DEALS, SEED_PAYMENTS } from "../../data/mocks/seed.ts";
+import { listCabinetOpenInvoices } from "../state/lifecycle-metrics.ts";
 import { canPayInvoice, getPaymentLifecycleCode, isOpenInvoice } from "../state/payment-machine.ts";
 import {
   getFinanceBreakdown,
@@ -83,4 +84,42 @@ test("payer and payee see opposite sides of the same invoice", () => {
   assert.equal(getFinanceTradeSideLabel(invoice, DEMO_USERS.customer), "К оплате");
   assert.equal(invoice.payerOrgId, "user-customer");
   assert.equal(invoice.payeeOrgId, "ctr-4");
+});
+
+test("cabinet KPI open invoices match payable and receivable lists", () => {
+  const organizerPayable = listCabinetOpenInvoices(
+    SEED_PAYMENTS,
+    SEED_DEALS,
+    DEMO_USERS.organizer,
+    "organizer",
+    "outgoing"
+  );
+  const organizerReceivable = listCabinetOpenInvoices(
+    SEED_PAYMENTS,
+    SEED_DEALS,
+    DEMO_USERS.organizer,
+    "organizer",
+    "incoming"
+  );
+  const venuePayable = listCabinetOpenInvoices(
+    SEED_PAYMENTS,
+    SEED_DEALS,
+    DEMO_USERS.venue,
+    "venue",
+    "outgoing"
+  );
+  const venueReceivable = listCabinetOpenInvoices(
+    SEED_PAYMENTS,
+    SEED_DEALS,
+    DEMO_USERS.venue,
+    "venue",
+    "incoming"
+  );
+
+  assert.equal(new Set(organizerPayable.map((item) => item.id)).size, organizerPayable.length);
+  assert.equal(new Set(organizerReceivable.map((item) => item.id)).size, organizerReceivable.length);
+  assert.ok(organizerPayable.every((item) => isOpenInvoice(item)));
+  assert.ok(organizerReceivable.every((item) => isOpenInvoice(item)));
+  assert.ok(venuePayable.every((item) => isOpenInvoice(item)));
+  assert.ok(venueReceivable.every((item) => isOpenInvoice(item)));
 });

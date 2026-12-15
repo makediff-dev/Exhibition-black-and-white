@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useMemo, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -329,9 +329,9 @@ function CustomerPages({ slug }: { slug: string }) {
               Для подписания документов рекомендуем подключить электронный документооборот.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Link href="/account/customer/edo">
-                <Button onClick={() => setEdoModal(false)}>Подключить</Button>
-              </Link>
+              <ButtonLink href="/account/customer/edo" onClick={() => setEdoModal(false)}>
+                Подключить
+              </ButtonLink>
               <Button
                 variant="outline"
                 onClick={() => {
@@ -349,9 +349,9 @@ function CustomerPages({ slug }: { slug: string }) {
           <Card>
             <CardTitle>Быстрые действия</CardTitle>
             <div className="flex flex-wrap gap-2 mt-3">
-              <Link href="/requests/new"><Button size="sm">Создать заявку</Button></Link>
-              <Link href="/services"><Button size="sm" variant="outline">Каталог услуг</Button></Link>
-              <Link href="/events"><Button size="sm" variant="outline">Мероприятия</Button></Link>
+              <ButtonLink href="/requests/new" size="sm">Создать заявку</ButtonLink>
+              <ButtonLink href="/services" size="sm" variant="outline">Каталог услуг</ButtonLink>
+              <ButtonLink href="/events" size="sm" variant="outline">Мероприятия</ButtonLink>
             </div>
           </Card>
           <Card>
@@ -598,7 +598,7 @@ function CustomerPages({ slug }: { slug: string }) {
       slug === "completed-projects" || searchParams.get("tab") === "completed"
         ? "completed"
         : "active";
-    const customerDeals = deals.filter((deal) => deal.customerId === user?.id);
+    const customerDeals = deals.filter((deal) => isDealForUser(deal, user));
     return (
       <CustomerProjectsSection
         key={projectTab}
@@ -609,7 +609,7 @@ function CustomerPages({ slug }: { slug: string }) {
   }
 
   if (slug === "repeat-order") {
-    const completed = deals.filter((d) => d.customerId === user?.id && d.status === "completed");
+    const completed = deals.filter((d) => isDealForUser(d, user) && d.status === "completed");
 
     if (repeatDealId) {
       const deal = completed.find((item) => item.id === repeatDealId);
@@ -1118,7 +1118,7 @@ function VenuePages({ slug }: { slug: string }) {
 
   if (slug === "payments") return <VenuePaymentsPanel venueId={venueId} />;
   if (slug === "documents") return <DocumentsPanel />;
-  if (slug === "notifications") return <Link href="/notifications"><Button>Уведомления</Button></Link>;
+  if (slug === "notifications") return <ButtonLink href="/notifications">Уведомления</ButtonLink>;
 
   if (slug === "settings") {
     return <VenueSettingsSection venueId={venueId} showToast={showToast} />;
@@ -1239,7 +1239,7 @@ function OrganizerPages({ slug }: { slug: string }) {
   }
   if (slug === "payments") return <OrganizerPaymentsPanel organizerId={user?.id ?? "user-organizer"} />;
   if (slug === "documents") return <DocumentsPanel />;
-  if (slug === "notifications") return <Link href="/notifications"><Button>Уведомления</Button></Link>;
+  if (slug === "notifications") return <ButtonLink href="/notifications">Уведомления</ButtonLink>;
 
   if (slug === "settings") {
     return <OrganizerSettingsSection organizerId={organizerId} showToast={showToast} />;

@@ -136,13 +136,33 @@ export function hydrateEventOrder(order: EventOrder, event?: Event): EventOrder 
   };
 }
 
+export const DEAL_PARTY_SEED: Record<
+  string,
+  Pick<Deal, "buyerOrgId" | "sellerOrgId" | "serviceProviderOrgId" | "customerOrgId">
+> = {
+  "deal-6": {
+    buyerOrgId: "org-tehnovision",
+    sellerOrgId: "ctr-1",
+    serviceProviderOrgId: "ctr-1",
+    customerOrgId: "org-tehnovision",
+  },
+  "deal-7": {
+    buyerOrgId: "org-tehnovision",
+    sellerOrgId: "ctr-1",
+    serviceProviderOrgId: "ctr-1",
+    customerOrgId: "org-tehnovision",
+  },
+};
+
 export function hydrateDeal(deal: Deal, event?: Event): Deal {
+  const seeded = DEAL_PARTY_SEED[deal.id];
   return {
     ...deal,
-    buyerOrgId: deal.buyerOrgId ?? deal.customerId,
-    sellerOrgId: deal.sellerOrgId ?? deal.contractorId,
-    serviceProviderOrgId: deal.serviceProviderOrgId ?? deal.contractorId,
-    customerOrgId: deal.customerOrgId ?? deal.customerId,
+    ...seeded,
+    buyerOrgId: seeded?.buyerOrgId ?? deal.buyerOrgId ?? deal.customerId,
+    sellerOrgId: seeded?.sellerOrgId ?? deal.sellerOrgId ?? deal.contractorId,
+    serviceProviderOrgId: seeded?.serviceProviderOrgId ?? deal.serviceProviderOrgId ?? deal.contractorId,
+    customerOrgId: seeded?.customerOrgId ?? deal.customerOrgId ?? deal.customerId,
     eventOrganizerOrgId: deal.eventOrganizerOrgId ?? event?.organizerId,
     venueOrgId: deal.venueOrgId ?? event?.venueId,
   };

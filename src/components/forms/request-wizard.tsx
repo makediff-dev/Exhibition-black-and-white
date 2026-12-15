@@ -476,11 +476,15 @@ export function RequestWizard({
   const goToStep = (nextStep: number, field?: string) => {
     persistDraft(data, nextStep, true);
     setStep(nextStep);
-    if (field) {
-      window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      if (field) {
         document.getElementById(`wizard-field-${field}`)?.focus();
-      });
-    }
+        return;
+      }
+      if (nextStep === STEPS.length - 1) {
+        document.getElementById("wizard-publish-summary")?.focus();
+      }
+    });
   };
 
   const canProceed = useMemo(() => {
@@ -956,7 +960,9 @@ export function RequestWizard({
               </ul>
             </div>
           )}
-          <h3 className="font-semibold">Предпросмотр заявки</h3>
+          <h3 className="font-semibold" id="wizard-publish-summary" tabIndex={-1}>
+            Предпросмотр заявки
+          </h3>
           <div className="flex flex-wrap gap-2">
             <Badge>{REQUEST_FORMAT_LABELS[data.format]}</Badge>
             <Badge
@@ -1110,7 +1116,8 @@ export function RequestWizard({
               </Button>
               {!canProceed ? (
                 <p className="max-w-[260px] text-right text-xs text-gray-600">
-                  Заполните обязательные поля этого шага, чтобы продолжить
+                  {publishIssues.find((issue) => issue.step === step)?.message ??
+                    "Заполните обязательные поля этого шага, чтобы продолжить"}
                 </p>
               ) : null}
             </>

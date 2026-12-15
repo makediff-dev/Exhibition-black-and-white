@@ -55,3 +55,11 @@ test("four roles see the same derived codes for the Package 1 fixtures", () => {
     assert.ok(getOrderNextStep(pastOrder, "venue", evt1).length > 0);
   }
 });
+
+test("completed venue service orders are not action items", () => {
+  const evt1 = SEED_EVENTS.find((item) => item.id === "evt-1");
+  const passes = SEED_EVENT_ORDERS.find((item) => item.id === "eord-2");
+  assert.ok(evt1 && passes);
+  assert.equal(getEventOrderLifecycleCode(passes, evt1), "completed");
+  assert.equal(getOrderNextStep(passes, "venue", evt1), "Действий не требуется");
+});

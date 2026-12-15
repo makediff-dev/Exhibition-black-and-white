@@ -4,7 +4,6 @@ import Link from "next/link";
 import { HOME_AUDIENCE_BLOCKS } from "@/constants/home-content";
 import { addCompanyHref } from "@/lib/auth/session";
 import { useAuthStore } from "@/lib/store";
-import { ExpandableText } from "@/components/ui/expandable-text";
 import type { UserRole } from "@/data/types";
 import { HomeArrowIcon } from "./home-arrow-icon";
 import styles from "./home-page.module.css";
@@ -30,7 +29,7 @@ function AudiencePanel({
     <div className={styles.audiencePanel}>
       <div>
         <h3 className={styles.audienceTitle}>{title}</h3>
-        <ExpandableText text={text} className={styles.audienceText} />
+        <p className={styles.audienceText}>{text}</p>
       </div>
       <div className={styles.audienceActions}>
         {isAuthenticated ? (

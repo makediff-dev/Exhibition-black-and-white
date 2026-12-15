@@ -30,6 +30,15 @@ const pavilion = SEED_EVENT_ORDERS.find((item) => item.id === "eord-1");
 const exhibitorSpace = SEED_EVENT_ORDERS.find((item) => item.id === "eord-4");
 assert.ok(deal1 && stand && pavilion && exhibitorSpace);
 
+test("deal-7 belongs to TechnoVision, not the demo furniture customer", () => {
+  const deal7 = SEED_DEALS.find((item) => item.id === "deal-7");
+  assert.ok(deal7);
+  assert.equal(deal7.customerName, "ООО «ТехноВижн»");
+  assert.equal(canReadDeal(DEMO_USERS.customer, deal7).allowed, false);
+  assert.equal(canReadDeal(DEMO_USERS.contractor, deal7).allowed, true);
+  assert.equal(canMutateDeal(DEMO_USERS.customer, deal7).allowed, false);
+});
+
 test("deal-1 is visible to customer and StandPro, not to venue or organizer as a party", () => {
   assert.equal(canReadDeal(DEMO_USERS.customer, deal1).allowed, true);
   assert.equal(canReadDeal(DEMO_USERS.contractor, deal1).allowed, true);

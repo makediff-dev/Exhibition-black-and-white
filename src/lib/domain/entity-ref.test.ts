@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { resolveMessageRelatedHref } from "../utils/message-related-links.ts";
+import { SEED_MESSAGES } from "../../data/mocks/seed-messages.ts";
+import { SEED_VENUE_EVENT_META } from "../../data/mocks/seed.ts";
 import {
   buildMessagesContextHref,
   canonicalizeEntityId,
@@ -55,4 +58,17 @@ test("findThreadByContext matches deal-1 and ignores venue aliases", () => {
 
   assert.equal(findThreadByContext(threads, { type: "deal", id: "deal-1" })?.id, "msg-1");
   assert.equal(findThreadByContext(threads, { type: "venue", id: "venue-1" })?.id, "msg-venue-v-1");
+});
+
+test("customer chat about passes opens the exhibitor order, not venue bookings", () => {
+  const thread = SEED_MESSAGES.find((item) => item.id === "msg-6");
+  assert.ok(thread);
+  assert.equal(thread.contextType, "order");
+  assert.equal(thread.contextId, "eord-2");
+  assert.equal(resolveMessageRelatedHref(thread, "customer"), "/orders/eord-2");
+  assert.equal(resolveMessageRelatedHref(thread, "customer").includes("/account/customer/bookings"), false);
+});
+
+test("autumn contract has venue event meta for detail", () => {
+  assert.ok(SEED_VENUE_EVENT_META.some((item) => item.eventId === "evt-15"));
 });

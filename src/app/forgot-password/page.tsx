@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StepIndicator } from "@/components/ui/file-upload";
 import { useToast } from "@/components/ui/toast-provider";
+import { focusFirstInvalidField } from "@/lib/utils/a11y-focus";
 import { validateEmail, validatePhone, validatePasswordMatch, validateRequired } from "@/lib/utils/validators";
 
 const STEPS = ["Контакт", "Отправка", "Код", "Новый пароль"];
@@ -35,6 +36,7 @@ export default function ForgotPasswordPage() {
     const error = validateContact(contact);
     if (error) {
       setErrors({ contact: error });
+      requestAnimationFrame(() => focusFirstInvalidField());
       return;
     }
     setErrors({});
@@ -47,6 +49,7 @@ export default function ForgotPasswordPage() {
     if (code !== TEST_CODE) {
       setErrors({ code: "Неверный код. Для демо используйте 123456" });
       showToast("Неверный код подтверждения", "error");
+      requestAnimationFrame(() => focusFirstInvalidField());
       return;
     }
     setErrors({});
@@ -61,7 +64,10 @@ export default function ForgotPasswordPage() {
     const matchError = validatePasswordMatch(password, confirmPassword);
     if (matchError) nextErrors.confirmPassword = matchError;
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      requestAnimationFrame(() => focusFirstInvalidField());
+      return;
+    }
 
     showToast("Пароль успешно изменён");
     setStep(4);

@@ -130,27 +130,27 @@ export const HOME_HOW_IT_WORKS_STEPS = [
   {
     title: "Регистрация компании",
     text: "ИНН, подтверждение через ЭДО, модерация.",
-    icon: "/home/how-it-works/step-01.svg",
+    icon: "/home/how-it-works/step-3d-01.png",
   },
   {
     title: "Поиск или заказ",
     text: "Услуга из каталога, заказ исполнителям или запрос брони площадки.",
-    icon: "/home/how-it-works/step-02.svg",
+    icon: "/home/how-it-works/step-3d-02.png",
   },
   {
     title: "Отклики и выбор",
     text: "Предложения исполнителей или ответ площадки на бронь.",
-    icon: "/home/how-it-works/step-03.svg",
+    icon: "/home/how-it-works/step-3d-03.png",
   },
   {
     title: "Оплата одним счётом",
     text: "Через T-Bank, банк сам распределяет платёж.",
-    icon: "/home/how-it-works/step-04.svg",
+    icon: "/home/how-it-works/step-3d-04.png",
   },
   {
     title: "Приёмка и документы",
     text: "Этапы работ, акты и УПД сами уходят в ЭДО.",
-    icon: "/home/how-it-works/step-05.svg",
+    icon: "/home/how-it-works/step-3d-05.png",
   },
 ] as const;
 

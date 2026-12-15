@@ -167,7 +167,11 @@ export function PaymentsPanel({ defaultTab = "payable" }: { defaultTab?: string 
       </div>
 
       <Tabs tabs={PAYMENT_TABS} activeTab={activeTab} onChange={setActiveTab} className="mb-6" />
-
+      <div
+        role="tabpanel"
+        id={`tabpanel-${activeTab}`}
+        aria-labelledby={`tab-${activeTab}`}
+      >
       {activeTab === "disputes" ? (
         <DisputesTab deals={deals} />
       ) : filteredPayments.length === 0 ? (
@@ -241,6 +245,7 @@ export function PaymentsPanel({ defaultTab = "payable" }: { defaultTab?: string 
           })}
         </div>
       )}
+      </div>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HOME_HOW_IT_WORKS_STEPS } from "@/constants/home-content";
+import { HomeArrowIcon } from "./home-arrow-icon";
 import styles from "./home-page.module.css";
 
 export function HomeHowItWorksSection() {
@@ -24,8 +25,7 @@ export function HomeHowItWorksSection() {
           </div>
           <Link href="/how-it-works" className={styles.howMoreLink}>
             Подробнее о сервисе
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/home/how-it-works/more-arrow.svg" alt="" width={14} height={14} />
+            <HomeArrowIcon />
           </Link>
         </div>
       </div>

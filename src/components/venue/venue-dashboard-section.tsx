@@ -14,8 +14,9 @@ import {
 } from "@/components/venue/venue-dashboard-blocks";
 import { VenueEventsCarousel } from "@/components/venue/venue-events-carousel";
 import { SEED_BOOKINGS, SEED_EVENT_ORDERS } from "@/data/mocks/seed";
-import type { Booking, Payment } from "@/data/types";
-import { usePrototypeStore } from "@/lib/store";
+import type { Booking } from "@/data/types";
+import { useAuthStore, usePrototypeStore } from "@/lib/store";
+import { countCabinetOpenInvoices } from "@/lib/state/lifecycle-metrics";
 
 function mergeBookings(storedBookings: Booking[]): Booking[] {
   const ids = new Set(storedBookings.map((booking) => booking.id));
@@ -23,25 +24,13 @@ function mergeBookings(storedBookings: Booking[]): Booking[] {
   return missing.length ? [...storedBookings, ...missing] : storedBookings;
 }
 
-function countPendingPayments(
-  payments: Payment[],
-  venueId: string,
-  direction: "incoming" | "outgoing"
-) {
-  return payments.filter(
-    (item) =>
-      item.venueId === venueId &&
-      item.status === "pending" &&
-      (item.direction === direction || (!item.direction && direction === "incoming"))
-  ).length;
-}
-
 interface Props {
   venueId?: string;
 }
 
 export function VenueDashboardSection({ venueId = "venue-1" }: Props) {
-  const { bookings, payments } = usePrototypeStore();
+  const user = useAuthStore((state) => state.user);
+  const { bookings, payments, deals } = usePrototypeStore();
 
   const mergedBookings = useMemo(() => mergeBookings(bookings), [bookings]);
   const pendingBookings = mergedBookings.filter(
@@ -49,13 +38,15 @@ export function VenueDashboardSection({ venueId = "venue-1" }: Props) {
   ).length;
 
   const incomingPending = useMemo(
-    () => countPendingPayments(payments, venueId, "incoming"),
-    [payments, venueId]
+    () =>
+      countCabinetOpenInvoices(payments, deals, user, "venue", "incoming"),
+    [payments, deals, user]
   );
 
   const outgoingPending = useMemo(
-    () => countPendingPayments(payments, venueId, "outgoing"),
-    [payments, venueId]
+    () =>
+      countCabinetOpenInvoices(payments, deals, user, "venue", "outgoing"),
+    [payments, deals, user]
   );
 
   return (

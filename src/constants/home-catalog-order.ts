@@ -37,7 +37,7 @@ export const HOME_CATALOG_ORDER_BY_ROLE: Record<
 > = {
   guest: ["categories", "contractors", "urgent", "current", "events", "venues"],
   customer: ["categories", "contractors", "events", "venues", "urgent", "current"],
-  contractor: ["urgent", "current", "events", "contractors", "categories", "venues"],
+  contractor: ["urgent", "current", "categories", "events", "contractors", "venues"],
   organizer: ["venues", "contractors", "categories", "events", "urgent", "current"],
   venue: ["events", "contractors", "categories", "urgent", "current", "venues"],
 };

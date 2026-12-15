@@ -26,7 +26,11 @@ export function SearchEmptyState({ query, sectionTitle, onSearchAll }: SearchEmp
 
   return (
     <div className={styles.emptyBar} role="status">
-      <p className={styles.emptyMessage}>{message}</p>
+      <p className={styles.emptyMessage}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/home/seek/search.svg" alt="" className={styles.emptyIcon} width={20} height={20} />
+        {message}
+      </p>
       {onSearchAll ? (
         <button type="button" className={styles.searchAll} onClick={onSearchAll}>
           Искать во всех разделах

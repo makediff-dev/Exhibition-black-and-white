@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { VENUE_SERVICE_AUDIENCES } from "@/constants/statuses";
 import type { VenueServiceAudience } from "@/data/types";
 import { usePrototypeStore } from "@/lib/store";
+import { focusFirstInvalidField } from "@/lib/utils/a11y-focus";
 
 interface Props {
   venueId?: string;
@@ -28,6 +29,8 @@ export function VenueServicesSection({ venueId = "venue-1", showToast }: Props) 
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [audiences, setAudiences] = useState<VenueServiceAudience[]>([...ALL_AUDIENCES]);
+  const [titleError, setTitleError] = useState("");
+  const [priceError, setPriceError] = useState("");
 
   const services = useMemo(
     () => venueServices.filter((service) => service.venueId === venueId),
@@ -47,12 +50,13 @@ export function VenueServicesSection({ venueId = "venue-1", showToast }: Props) 
   };
 
   const handleSubmit = () => {
-    if (!title.trim()) {
-      showToast("Укажите название услуги", "error");
-      return;
-    }
-    if (!price.trim()) {
-      showToast("Укажите цену", "error");
+    const nextTitleError = title.trim() ? "" : "Укажите название услуги";
+    const nextPriceError = price.trim() ? "" : "Укажите цену";
+    setTitleError(nextTitleError);
+    setPriceError(nextPriceError);
+    if (nextTitleError || nextPriceError) {
+      showToast(nextTitleError || nextPriceError, "error");
+      requestAnimationFrame(() => focusFirstInvalidField());
       return;
     }
     if (audiences.length === 0) {
@@ -86,13 +90,21 @@ export function VenueServicesSection({ venueId = "venue-1", showToast }: Props) 
           label="Услуга"
           placeholder="Wi-Fi, парковка, клининг..."
           value={title}
-          onChange={(event) => setTitle(event.target.value)}
+          error={titleError || undefined}
+          onChange={(event) => {
+            setTitle(event.target.value);
+            if (titleError) setTitleError("");
+          }}
         />
         <Input
           label="Цена"
           placeholder="от 5000 ₽"
           value={price}
-          onChange={(event) => setPrice(event.target.value)}
+          error={priceError || undefined}
+          onChange={(event) => {
+            setPrice(event.target.value);
+            if (priceError) setPriceError("");
+          }}
         />
 
         <div>

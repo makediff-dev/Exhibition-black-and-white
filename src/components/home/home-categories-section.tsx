@@ -25,11 +25,20 @@ export function HomeCategoriesSection() {
               src={pickHomeImage(HOME_IMAGES.categories, index)}
               alt=""
               fill
-              className={styles.categoryImagePhoto}
-              sizes="(max-width: 767px) 50vw, 20vw"
+              className={`${styles.categoryImagePhoto} ${styles.categoryImageDesktop}`}
+              sizes="(max-width: 767px) 50vw, 259px"
+            />
+            <ResponsiveImage
+              src={pickHomeImage(HOME_IMAGES.categoriesMobile, index)}
+              alt=""
+              fill
+              className={`${styles.categoryImagePhoto} ${styles.categoryImageMobile}`}
+              sizes="(max-width: 767px) 50vw, 163px"
             />
           </div>
-          <p className={styles.categoryLabel}>{category}</p>
+          <p className={styles.categoryLabel}>
+            <span className={styles.categoryLabelText}>{category}</span>
+          </p>
         </Link>
       ))}
     </HomeScrollSection>

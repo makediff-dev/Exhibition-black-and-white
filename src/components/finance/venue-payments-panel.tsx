@@ -173,6 +173,11 @@ export function VenuePaymentsPanel({ venueId = "venue-1" }: Props) {
       </div>
 
       <Tabs tabs={PAYMENT_TABS} activeTab={activeTab} onChange={setActiveTab} className="mb-6" />
+      <div
+        role="tabpanel"
+        id={`tabpanel-${activeTab}`}
+        aria-labelledby={`tab-${activeTab}`}
+      >
       <p className="text-xs text-gray-500 mb-6">
         Зеркальные записи контрагента скрыты: в списке один счёт, а не два начисления.
       </p>
@@ -287,6 +292,7 @@ export function VenuePaymentsPanel({ venueId = "venue-1" }: Props) {
           })}
         </div>
       )}
+      </div>
     </>
   );
 }

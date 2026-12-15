@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { REQUEST_FORMAT_LABELS } from "@/constants/statuses";
 import { SEED_EVENTS } from "@/data/mocks/seed";
 import type { CompanyProfile, Request, Response } from "@/data/types";
+import { getProposalLifecycleCode } from "@/lib/state/proposal-machine";
 import { formatPrice } from "@/lib/utils/formatters";
 import { isResponseForUser } from "@/lib/utils/user-entity-map";
 
@@ -234,7 +235,9 @@ export function ContractorMyResponsesSection({
                       </Badge>
                     ) : null}
                     <Badge variant="outline">
-                      {RESPONSE_STATUS_LABELS[response.status] ?? response.status}
+                      {getProposalLifecycleCode(response) === "expired"
+                        ? "Срок КП истёк"
+                        : (RESPONSE_STATUS_LABELS[response.status] ?? response.status)}
                     </Badge>
                   </div>
                   <CardTitle className="text-base leading-snug mb-[10px]">

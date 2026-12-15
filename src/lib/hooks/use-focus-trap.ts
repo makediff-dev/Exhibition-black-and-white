@@ -17,6 +17,9 @@ export function useFocusTrap(
   onEscape?: () => void
 ) {
   const openerRef = useRef<HTMLElement | null>(null);
+  const onEscapeRef = useRef(onEscape);
+  const wasActiveRef = useRef(false);
+  onEscapeRef.current = onEscape;
 
   useLayoutEffect(() => {
     if (!active) return;
@@ -28,6 +31,7 @@ export function useFocusTrap(
 
   useEffect(() => {
     if (!active) {
+      wasActiveRef.current = false;
       const opener = openerRef.current;
       openerRef.current = null;
       if (opener && document.contains(opener)) {
@@ -39,15 +43,16 @@ export function useFocusTrap(
     const root = containerRef.current;
     if (!root) return;
 
-    const focusFirst = () => {
+    const justOpened = !wasActiveRef.current;
+    wasActiveRef.current = true;
+    if (justOpened) {
       visibleFocusable(root)[0]?.focus();
-    };
-    focusFirst();
+    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onEscape?.();
+        onEscapeRef.current?.();
         return;
       }
       if (event.key !== "Tab") return;
@@ -71,7 +76,7 @@ export function useFocusTrap(
     return () => {
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [active, containerRef, onEscape]);
+  }, [active, containerRef]);
 }
 
 export function useInertSiblings(active: boolean, rootRef: RefObject<HTMLElement | null>) {

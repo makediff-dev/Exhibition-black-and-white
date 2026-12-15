@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAuthStore } from "@/lib/store";
+import { HomeArrowIcon } from "./home-arrow-icon";
 import styles from "./home-page.module.css";
 
 export function HomeCtaSection() {
@@ -25,14 +26,7 @@ export function HomeCtaSection() {
               <div className={styles.ctaActions}>
                 <Link href="/requests/new" className={styles.ctaPrimaryButton}>
                   Разместить заказ
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/home/cta-arrow.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    className={styles.ctaPrimaryIcon}
-                  />
+                  <HomeArrowIcon className={styles.ctaPrimaryIcon} />
                 </Link>
                 {showBecomeContractor ? (
                   <Link href="/register?role=contractor" className={styles.ctaSecondaryButton}>

@@ -21,6 +21,7 @@ import { getContractorIdForUser, findContractorForUser, isResponseForUser } from
 import { isRequestVisibleToContractor } from "@/lib/utils/cabinet-scope";
 import { canSubmitProposal } from "@/lib/auth/authorization";
 import { validateProposalPayload } from "@/lib/state/proposal-payload";
+import { getProposalLifecycleCode } from "@/lib/state/proposal-machine";
 import { getRequestStatus } from "@/lib/state/request-machine";
 import { StatusSummary } from "@/components/ui/status-summary";
 import { getPrototypeNowDateIso } from "@/lib/time/now";
@@ -146,7 +147,9 @@ export default function RespondPage() {
             <div className="flex justify-between items-start gap-3 flex-wrap mb-3">
               <CardTitle>{formatPrice(existing.price)}</CardTitle>
               <Badge variant="outline">
-                {RESPONSE_STATUS_LABELS[existing.status] ?? existing.status}
+                {getProposalLifecycleCode(existing) === "expired"
+                  ? "Срок КП истёк"
+                  : (RESPONSE_STATUS_LABELS[existing.status] ?? existing.status)}
               </Badge>
             </div>
             <dl className="space-y-2 text-sm">

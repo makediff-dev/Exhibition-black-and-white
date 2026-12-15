@@ -10,7 +10,11 @@ import {
 import { setPrototypeNowIso } from "../time/now.ts";
 import { canTransitionBooking } from "./booking-machine.ts";
 import { canTransitionDeal, getDealStatus } from "./deal-machine.ts";
-import { getProposalLifecycleCode } from "./proposal-machine.ts";
+import {
+  canPerformProposalAction,
+  getProposalLifecycleCode,
+  getProposalStatus,
+} from "./proposal-machine.ts";
 import { canPerformRequestAction, getRequestLifecycleCode, getRequestStatus } from "./request-machine.ts";
 
 afterEach(() => {
@@ -89,6 +93,14 @@ test("past pending booking cannot be confirmed", () => {
   assert.equal(rejectWithReason.allowed, false);
 });
 
+test("customer cannot resolve a platform dispute", () => {
+  const deal = SEED_DEALS.find((item) => item.id === "deal-2");
+  assert.ok(deal);
+  const customerView = getDealStatus(deal, DEMO_USERS.customer);
+  assert.equal(customerView.allowedActions.includes("resolve_dispute"), false);
+  assert.equal(customerView.recoveryActions.includes("resolve_dispute"), false);
+});
+
 test("forbidden deal transition is rejected; legal payout path stays open", () => {
   const deal = SEED_DEALS.find((item) => item.id === "deal-1");
   assert.ok(deal);
@@ -112,4 +124,45 @@ test("pending proposal expires after validUntil", () => {
   assert.equal(getProposalLifecycleCode(proposal), "submitted");
   setPrototypeNowIso("2026-03-02");
   assert.equal(getProposalLifecycleCode(proposal), "expired");
+});
+
+test("expired pending proposal cannot be assigned; future and accepted stay correct", () => {
+  const expired = SEED_RESPONSES.find((item) => item.id === "res-2");
+  const accepted = SEED_RESPONSES.find((item) => item.id === "res-1");
+  const request = SEED_REQUESTS.find((item) => item.id === "req-1");
+  assert.ok(expired);
+  assert.ok(accepted);
+  assert.ok(request);
+
+  const expiredView = getProposalStatus(expired, request, DEMO_USERS.customer);
+  assert.equal(expiredView.code, "expired");
+  assert.equal(expiredView.label, "Срок КП истёк");
+  assert.equal(expiredView.allowedActions.includes("accept_proposal"), false);
+  assert.equal(
+    canPerformProposalAction(expired, request, DEMO_USERS.customer, "accept_proposal").allowed,
+    false
+  );
+
+  const acceptedView = getProposalStatus(accepted, request, DEMO_USERS.customer);
+  assert.equal(acceptedView.code, "accepted");
+  assert.equal(acceptedView.allowedActions.includes("accept_proposal"), false);
+
+  const future = { ...expired, validUntil: "2026-12-31" };
+  setPrototypeNowIso("2026-09-29T12:00:00+03:00");
+  const futureView = getProposalStatus(future, request, DEMO_USERS.customer);
+  assert.equal(futureView.code, "submitted");
+  assert.equal(futureView.allowedActions.includes("accept_proposal"), true);
+  assert.equal(
+    canPerformProposalAction(future, request, DEMO_USERS.customer, "accept_proposal").allowed,
+    true
+  );
+
+  setPrototypeNowIso("2026-12-31T12:00:00+03:00");
+  assert.equal(getProposalLifecycleCode(future), "submitted");
+  setPrototypeNowIso("2027-01-01T12:00:00+03:00");
+  assert.equal(getProposalLifecycleCode(future), "expired");
+  assert.equal(
+    canPerformProposalAction(future, request, DEMO_USERS.customer, "accept_proposal").allowed,
+    false
+  );
 });

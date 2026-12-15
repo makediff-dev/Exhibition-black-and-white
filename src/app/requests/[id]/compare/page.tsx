@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
-import { RESPONSE_STATUS_LABELS } from "@/constants/statuses";
+import { getProposalStatus } from "@/lib/state/proposal-machine";
 import { useAuthStore, usePrototypeStore } from "@/lib/store";
 import { formatPrice } from "@/lib/utils/formatters";
 import { getContractorProfileHref } from "@/lib/utils/contractor-profile-links";
@@ -70,7 +70,7 @@ export default function RequestComparePage() {
             <Card key={response.id} className="space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="font-semibold">{response.contractorName}</h2>
-                <Badge variant="outline">{RESPONSE_STATUS_LABELS[response.status]}</Badge>
+                <Badge variant="outline">{getProposalStatus(response, request, user).label}</Badge>
               </div>
               <dl className="space-y-2 text-sm">
                 <div className="flex justify-between gap-3">
@@ -100,11 +100,13 @@ export default function RequestComparePage() {
                     Профиль
                   </Button>
                 </Link>
-                <Link href={`/requests/${id}/responses`}>
-                  <Button size="sm" className="w-full">
-                    Назначить на списке откликов
-                  </Button>
-                </Link>
+                {getProposalStatus(response, request, user).allowedActions.includes("accept_proposal") ? (
+                  <Link href={`/requests/${id}/responses`}>
+                    <Button size="sm" className="w-full">
+                      Назначить на списке откликов
+                    </Button>
+                  </Link>
+                ) : null}
               </div>
             </Card>
           ))}

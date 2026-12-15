@@ -136,12 +136,33 @@ export default function EventDetailPage() {
   const searchParams = useSearchParams();
   const role = useAuthStore((state) => state.user?.role);
   const id = params.id as string;
-  const event = SEED_EVENTS.find((e) => e.id === id);
+  const isPreview = searchParams.get("preview") === "1";
+  const [previewEvent, setPreviewEvent] = useState<Event | null>(null);
   const from = searchParams.get("from");
   const fromMessages = from === "messages";
   const bookingHref = from
     ? withFromParam(`/events/${id}/booking`, from)
     : `/events/${id}/booking`;
+
+  useLayoutEffect(() => {
+    if (!isPreview) {
+      setPreviewEvent(null);
+      return;
+    }
+    try {
+      const raw = sessionStorage.getItem("organizer-event-preview");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Event;
+      if (parsed.id === id) setPreviewEvent(parsed);
+    } catch {
+      setPreviewEvent(null);
+    }
+  }, [id, isPreview]);
+
+  const event =
+    isPreview && previewEvent
+      ? previewEvent
+      : (SEED_EVENTS.find((e) => e.id === id) ?? previewEvent);
 
   useLayoutEffect(() => {
     if (!fromMessages || !event) return;
@@ -231,7 +252,10 @@ export default function EventDetailPage() {
     [event]
   );
 
-  if (!event) notFound();
+  if (!event) {
+    if (isPreview) return null;
+    notFound();
+  }
 
   const eventLifecycle = getEventStatus(event);
   const bookingOpen = canBookEvent(event);

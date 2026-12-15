@@ -34,6 +34,7 @@ import {
   getCitiesByDistrict,
 } from "@/constants/categories";
 import { ROLE_LABELS } from "@/constants/statuses";
+import { focusFirstInvalidField } from "@/lib/utils/a11y-focus";
 import { parseRegisterRole } from "@/lib/auth/session";
 import { CONTRACTOR_REGISTRATION_INTENT_KEY } from "@/constants/home-orders";
 import type { CompanyProfile, UserRole } from "@/data/types";
@@ -503,7 +504,13 @@ function RegisterPageContent() {
     }
 
     setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    const valid = Object.keys(nextErrors).length === 0;
+    if (!valid) {
+      requestAnimationFrame(() => {
+        focusFirstInvalidField();
+      });
+    }
+    return valid;
   };
 
   const goNext = () => {
@@ -562,7 +569,12 @@ function RegisterPageContent() {
       nextErrors.privacy = "Необходимо согласие на обработку персональных данных";
     }
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      requestAnimationFrame(() => {
+        focusFirstInvalidField();
+      });
+      return;
+    }
 
     const merged = {
       ...form,

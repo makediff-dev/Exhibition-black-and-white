@@ -20,9 +20,10 @@ const CATALOG_NAV_LINKS = [
   { href: "/contractors", label: "Исполнители" },
   { href: "/services", label: "Услуги" },
   { href: "/venues", label: "Площадки" },
+  { href: "/how-it-works", label: "Как это работает" },
 ];
 
-const MOBILE_NAV_LINKS = [...CATALOG_NAV_LINKS, { href: "/how-it-works", label: "Как это работает" }];
+const MOBILE_NAV_LINKS = CATALOG_NAV_LINKS;
 
 function isActiveNavLink(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);

@@ -1182,6 +1182,16 @@ export const SEED_VENUE_EVENT_META: VenueEventMeta[] = [
     availabilityNotes: ["Март: малый зал почти занят"],
     activeServiceIds: ["vs-1"],
   },
+  {
+    id: "vem-15",
+    eventId: "evt-15",
+    venueId: "venue-1",
+    hallIds: ["hall-1"],
+    rentedAreaSqm: 2400,
+    freeAreaSqm: 800,
+    availabilityNotes: ["Октябрь: 800 кв.м свободно к сдаче"],
+    activeServiceIds: ["vs-1", "vs-2"],
+  },
 ];
 
 export const SEED_VENUE_PROFILE_MEDIA: VenueProfileMedia[] = [

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { CardField } from "@/components/ui/card-field";
 import { EmptyState } from "@/components/ui/states";
@@ -125,11 +125,13 @@ export function OrganizerEventsSection({ organizerId = "user-organizer" }: Props
           >
             Площадки проведения
           </Link>
-          <Link href="/account/organizer/create-event" className="w-full min-w-0 sm:w-auto">
-            <Button size="sm" className="w-full min-w-0 whitespace-normal sm:w-auto">
-              Создать мероприятие
-            </Button>
-          </Link>
+          <ButtonLink
+            href="/account/organizer/create-event"
+            size="sm"
+            className="w-full min-w-0 whitespace-normal sm:w-auto"
+          >
+            Создать мероприятие
+          </ButtonLink>
         </div>
       </div>
 

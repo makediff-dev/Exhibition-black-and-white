@@ -10,9 +10,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 test("global search is named as platform search", () => {
   assert.equal(PLATFORM_SEARCH_LABEL, "Поиск по платформе");
   const header = readFileSync(join(root, "components/layout/header-search.tsx"), "utf8");
-  const hero = readFileSync(join(root, "components/home/home-hero.tsx"), "utf8");
   assert.ok(header.includes("PLATFORM_SEARCH_LABEL"));
-  assert.ok(hero.includes("PLATFORM_SEARCH_LABEL"));
+  assert.equal(header.includes("aria-expanded={showDropdown}"), false);
+  assert.equal(header.includes("aria-expanded={open}"), false);
+  assert.equal(header.includes("aria-autocomplete"), false);
 });
 
 test("header uses a compact 1024–1279 layout and full nav from 1280", () => {

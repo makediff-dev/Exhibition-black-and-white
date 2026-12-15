@@ -2,12 +2,12 @@
 
 import { useCallback, useRef } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   HOME_QUICK_ACTIONS,
   type HomeQuickActionRegisterRole,
 } from "@/constants/home-content";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./home-page.module.css";
 
 const ROLE_TONE_CLASS: Record<HomeQuickActionRegisterRole, string> = {

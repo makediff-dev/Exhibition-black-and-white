@@ -21,7 +21,6 @@ const CUSTOMER_TRANSITIONS: Partial<Record<DealStatus, Partial<Record<ActionCode
   needs_revision: { open_dispute: "dispute" },
   stage_accepted: { open_dispute: "dispute" },
   awaiting_payout: { open_dispute: "dispute" },
-  dispute: { resolve_dispute: "completed" },
 };
 
 const CONTRACTOR_TRANSITIONS: Partial<Record<DealStatus, Partial<Record<ActionCode, DealStatus>>>> = {
@@ -112,7 +111,12 @@ export function getDealStatus(
     nextActorLabel: nextActor === "platform" ? "Платформа" : nextActor ? ROLE_LABELS[nextActor] : null,
     deadline,
     allowedActions,
-    recoveryActions: deal.status === "dispute" ? ["resolve_dispute"] : overdue ? allowedActions : [],
+    recoveryActions:
+      deal.status === "dispute" && user?.role === "platform"
+        ? ["resolve_dispute"]
+        : overdue
+          ? allowedActions
+          : [],
     blockedReason: overdue ? `Срок ${deadline} истёк. Нужен следующий допустимый шаг, а не статус «В работе».` : undefined,
   };
 }

@@ -38,13 +38,14 @@ export function isDealForUser(deal: Deal, user: CompanyProfile | null | undefine
     const contractorId = getContractorIdForUser(user);
     if (contractorId) viewerIds.push(contractorId);
   }
+  if (user.role === "venue") {
+    viewerIds.push(getVenueIdForUser(user));
+  }
   const partyIds = [
-    deal.buyerOrgId,
-    deal.sellerOrgId,
-    deal.serviceProviderOrgId,
-    deal.customerOrgId,
-    deal.customerId,
-    deal.contractorId,
+    deal.buyerOrgId ?? deal.customerId,
+    deal.sellerOrgId ?? deal.contractorId,
+    deal.serviceProviderOrgId ?? deal.contractorId,
+    deal.customerOrgId ?? deal.customerId,
   ];
   return viewerIds.some((id) => partyIds.includes(id));
 }

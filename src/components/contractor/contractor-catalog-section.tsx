@@ -20,6 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CITIES, SERVICE_CATEGORIES } from "@/constants/categories";
 import type { ServiceCatalog, ServiceCatalogItem } from "@/data/types";
 import { usePrototypeStore } from "@/lib/store";
+import { focusFirstInvalidField } from "@/lib/utils/a11y-focus";
 import { formatPrice } from "@/lib/utils/formatters";
 
 const SERVICES_LIST_HREF = "/account/contractor/services";
@@ -76,6 +77,7 @@ export function ContractorCatalogFormSection({
   const [itemModalOpen, setItemModalOpen] = useState(false);
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [itemForm, setItemForm] = useState<CatalogItemFormState>(createEmptyCatalogItemForm);
+  const [catalogTitleError, setCatalogTitleError] = useState("");
   const [itemErrors, setItemErrors] = useState<Record<string, string>>({});
 
   if (!isNew && !existingCatalog) {
@@ -116,7 +118,10 @@ export function ContractorCatalogFormSection({
     if (!itemForm.title.trim()) errs.title = "Укажите название позиции";
     if (!itemForm.price || Number(itemForm.price) <= 0) errs.price = "Укажите корректную стоимость";
     setItemErrors(errs);
-    if (Object.keys(errs).length > 0) return;
+    if (Object.keys(errs).length > 0) {
+      requestAnimationFrame(() => focusFirstInvalidField());
+      return;
+    }
 
     const payload = buildCatalogItemPayload(itemForm, editingItemId ?? undefined);
 
@@ -142,9 +147,12 @@ export function ContractorCatalogFormSection({
 
   const handleSave = () => {
     if (!catalog.title.trim()) {
+      setCatalogTitleError("Укажите название каталога");
       showToast("Укажите название каталога", "error");
+      requestAnimationFrame(() => focusFirstInvalidField());
       return;
     }
+    setCatalogTitleError("");
 
     const filledItems = catalog.items.filter(
       (item) => item.title.trim() || item.description.trim() || item.price > 0 || item.imageUrl
@@ -180,7 +188,11 @@ export function ContractorCatalogFormSection({
         <Input
           label="Название каталога"
           value={catalog.title}
-          onChange={(event) => setCatalog({ ...catalog, title: event.target.value })}
+          error={catalogTitleError || undefined}
+          onChange={(event) => {
+            setCatalog({ ...catalog, title: event.target.value });
+            if (catalogTitleError) setCatalogTitleError("");
+          }}
           placeholder="Например: Аренда мебели"
         />
         <Select

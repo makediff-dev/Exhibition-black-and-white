@@ -1,7 +1,7 @@
 import type { CompanyProfile, Request, Response } from "../../data/types/index.ts";
 import { ROLE_LABELS } from "../../constants/statuses.ts";
 import { isDeadlineReached } from "./clock.ts";
-import type { ActionableStatus } from "./types.ts";
+import type { ActionCode, ActionableStatus, TransitionResult } from "./types.ts";
 
 export type ProposalLifecycleCode = "submitted" | "accepted" | "rejected" | "expired";
 
@@ -68,5 +68,21 @@ export function getProposalStatus(
     allowedActions,
     recoveryActions: [],
     blockedReason,
+  };
+}
+
+export function canPerformProposalAction(
+  proposal: Response,
+  request: Request | undefined,
+  user: CompanyProfile | null | undefined,
+  action: ActionCode
+): TransitionResult {
+  const status = getProposalStatus(proposal, request, user);
+  if (status.allowedActions.includes(action) || status.recoveryActions.includes(action)) {
+    return { allowed: true, reason: "" };
+  }
+  return {
+    allowed: false,
+    reason: status.blockedReason ?? "Это действие недоступно в текущем статусе.",
   };
 }

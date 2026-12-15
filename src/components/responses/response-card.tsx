@@ -11,9 +11,9 @@ import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { CardField } from "@/components/ui/card-field";
 import { ConfirmModal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast-provider";
-import { RESPONSE_STATUS_LABELS } from "@/constants/statuses";
 import { SEED_CONTRACTORS } from "@/data/mocks/seed";
 import type { Response } from "@/data/types";
+import { canPerformProposalAction, getProposalStatus } from "@/lib/state/proposal-machine";
 import { useAuthStore, usePrototypeStore } from "@/lib/store";
 import { createDealFromResponse } from "@/lib/utils/create-deal-from-response";
 import { getContractorProfileHref } from "@/lib/utils/contractor-profile-links";
@@ -59,9 +59,19 @@ export function ResponseCard({
     onDismiss?.(response.id);
   };
 
+  const request = requests.find((item) => item.id === requestId);
+  const proposalStatus = getProposalStatus(response, request, user);
+  const canAssign = isOwner && proposalStatus.allowedActions.includes("accept_proposal");
+
   const handleAssign = () => {
-    const request = requests.find((item) => item.id === requestId);
     if (!request) return;
+
+    const decision = canPerformProposalAction(response, request, user, "accept_proposal");
+    if (!decision.allowed) {
+      showToast(decision.reason, "error");
+      setAssignOpen(false);
+      return;
+    }
 
     const deal = createDealFromResponse({
       request,
@@ -98,7 +108,7 @@ export function ResponseCard({
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">{RESPONSE_STATUS_LABELS[response.status]}</Badge>
+          <Badge variant="outline">{proposalStatus.label}</Badge>
           <ContractorRegistryBadges inRsvya={contractor?.inRsvya} inSroVz={contractor?.inSroVz} />
         </div>
 
@@ -138,7 +148,7 @@ export function ResponseCard({
               Профиль исполнителя
             </Button>
           </Link>
-          {isOwner && response.status === "pending" && (
+          {canAssign && (
             <button
               type="button"
               onClick={() => setAssignOpen(true)}

@@ -15,7 +15,7 @@ export function BrandLogo({
       className={className}
       height={size}
       priority={priority}
-      src="/brand/xy-logo.png"
+      src="/brand/xy-logo-clear.png"
       width={size}
     />
   );

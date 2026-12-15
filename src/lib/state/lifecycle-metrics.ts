@@ -1,5 +1,13 @@
+import { SEED_PAYMENTS } from "../../data/mocks/seed.ts";
 import type { CompanyProfile, Deal, Payment, Request, Response } from "../../data/types/index.ts";
+import { canReadPayment } from "../auth/authorization.ts";
 import { isDealForUser } from "../utils/user-entity-map.ts";
+import {
+  isViewerPayer,
+  isViewerPayee,
+  keepOwnLedgerCopy,
+  paymentMatchesRoleLedger,
+} from "../utils/payment-presentation.ts";
 import { getDealLifecycleCode } from "./deal-machine.ts";
 import { isOpenInvoice } from "./payment-machine.ts";
 import { getRequestLifecycleCode } from "./request-machine.ts";
@@ -46,6 +54,41 @@ export function countOpenInvoices(
   direction: "incoming" | "outgoing"
 ): number {
   return payments.filter((payment) => isOpenInvoice(payment) && payment.direction === direction).length;
+}
+
+function mergeSeedPayments(storedPayments: Payment[]): Payment[] {
+  const ids = new Set(storedPayments.map((payment) => payment.id));
+  const missing = SEED_PAYMENTS.filter((payment) => !ids.has(payment.id));
+  return missing.length ? [...storedPayments, ...missing] : storedPayments;
+}
+
+export function listCabinetOpenInvoices(
+  payments: Payment[],
+  deals: Deal[],
+  user: CompanyProfile | null | undefined,
+  viewer: "organizer" | "venue",
+  side: "incoming" | "outgoing"
+): Payment[] {
+  const scoped = keepOwnLedgerCopy(
+    mergeSeedPayments(payments).filter(
+      (payment) => canReadPayment(payment, user, deals) && paymentMatchesRoleLedger(payment, user?.role)
+    ),
+    viewer
+  );
+  return scoped.filter((payment) => {
+    if (!isOpenInvoice(payment)) return false;
+    return side === "outgoing" ? isViewerPayer(payment, user) : isViewerPayee(payment, user);
+  });
+}
+
+export function countCabinetOpenInvoices(
+  payments: Payment[],
+  deals: Deal[],
+  user: CompanyProfile | null | undefined,
+  viewer: "organizer" | "venue",
+  side: "incoming" | "outgoing"
+): number {
+  return listCabinetOpenInvoices(payments, deals, user, viewer, side).length;
 }
 
 export function requestListTab(request: Request, responses: Response[], deals: Deal[]): string {
