@@ -112,7 +112,7 @@ export function getDealStatus(
     deadline,
     allowedActions,
     recoveryActions:
-      deal.status === "dispute" && user?.role === "platform"
+      deal.status === "dispute" && String(user?.role ?? "") === "platform"
         ? ["resolve_dispute"]
         : overdue
           ? allowedActions
