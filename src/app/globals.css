@@ -47,7 +47,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --container-site: 1760px;
+  --container-site: 1440px;
 }
 
 @layer utilities {
@@ -59,7 +59,7 @@
 }
 
 .max-w-site {
-  max-width: 1760px;
+  max-width: 1440px;
 }
 
 html {
@@ -172,20 +172,17 @@ a:active:not([aria-disabled="true"]) {
 }
 
 .catalog-list-layout {
+  width: 100%;
   max-width: 1440px;
+  margin-inline: auto;
   padding-inline: 48px;
   min-width: 0;
 }
 
-@media (min-width: 1800px) {
-  .catalog-list-layout {
-    max-width: 1760px;
-  }
-}
-
 @media (min-width: 1920px) {
+  .public-page-content,
   .catalog-list-layout {
-    max-width: none;
+    padding-inline: 0;
   }
 }
 
@@ -203,7 +200,7 @@ a:active:not([aria-disabled="true"]) {
   }
 }
 
-/* Catalog and cabinets: 4 cards through 1440 desktop, 5 cards at 1920. Home keeps its own counts. */
+/* Catalog: 4 cards in the 1440 content column. Home keeps its own counts. */
 .catalog-cards-grid {
   --catalog-cards-per-row: 4;
   display: grid;
@@ -232,13 +229,7 @@ a:active:not([aria-disabled="true"]) {
   }
 }
 
-@media (min-width: 1920px) {
-  .catalog-cards-grid {
-    --catalog-cards-per-row: 5;
-  }
-}
-
-/* Projects: 3 cards through 1440 inclusive; 4 only when wider than 1440. */
+/* Projects: 3 cards in the 1440 content column. */
 .catalog-cards-grid.catalog-cards-grid--projects {
   --catalog-cards-per-row: 3;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -255,13 +246,6 @@ a:active:not([aria-disabled="true"]) {
   .catalog-cards-grid.catalog-cards-grid--projects {
     --catalog-cards-per-row: 1;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1441px) {
-  .catalog-cards-grid.catalog-cards-grid--projects {
-    --catalog-cards-per-row: 4;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

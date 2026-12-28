@@ -75,14 +75,13 @@ export function CabinetAwareLayout({
         id="main-content"
         className={cn(
           "flex-1 w-full py-6",
-          constrained && "mx-auto max-w-[1920px]",
+          constrained && "w-full",
         )}
       >
         <div
           className={cn(
             "public-page-content w-full",
-            constrained &&
-              "mx-auto max-w-[1440px] min-[1800px]:max-w-site min-[1920px]:max-w-none",
+            constrained && "mx-auto max-w-[1440px]",
             className,
           )}
         >

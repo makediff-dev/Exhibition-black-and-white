@@ -16,7 +16,7 @@ export function HomeHowItWorksSection() {
                   <span className={styles.howStepNumber}>{String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.howStepDivider} aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={step.icon} alt="" className={styles.howStepIcon} width={28} height={28} />
+                  <img src={step.icon} alt="" className={styles.howStepIcon} width={44} height={44} />
                 </div>
                 <h3 className={styles.howStepCardTitle}>{step.title}</h3>
                 <p className={styles.howStepCardText}>{step.text}</p>

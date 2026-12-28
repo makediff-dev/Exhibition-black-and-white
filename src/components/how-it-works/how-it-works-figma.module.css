@@ -19,15 +19,9 @@
   padding-inline: 48px;
 }
 
-@media (min-width: 1800px) {
-  .container {
-    max-width: 1760px;
-  }
-}
-
 @media (min-width: 1920px) {
   .container {
-    max-width: 1920px;
+    padding-inline: 0;
   }
 }
 
@@ -73,8 +67,8 @@
 
 .heroCopy h1 {
   margin: 0;
-  font-size: clamp(42px, 3vw, 56px);
-  line-height: 1.06;
+  font-size: 56px;
+  line-height: 60px;
   font-weight: 650;
   letter-spacing: -0.045em;
 }
@@ -160,19 +154,26 @@
   top: 88px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 16px;
+  max-height: calc(100dvh - 88px);
+  min-height: 0;
+  padding-bottom: 16px;
+  overflow: hidden;
 }
 
 .sideNavGroup {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 14px;
   width: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 
 .sideNavGroup > strong {
   display: block;
+  flex: 0 0 auto;
   color: #6a7282;
   font-size: 13px;
   line-height: 18px;
@@ -181,8 +182,12 @@
 
 .sideNav nav {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .sideLink,
@@ -259,6 +264,7 @@
 
 .sideHelp {
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
   gap: 12px;
   width: 100%;
@@ -352,7 +358,7 @@
 .sectionHeader:has(.eyebrow) h2 {
   max-width: 960px;
   font-size: 28px;
-  line-height: 34px;
+  line-height: 1.1;
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -728,9 +734,9 @@
 
 .roleDetailHeader {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
-  gap: 12px;
+  gap: 20px;
 }
 
 .roleDetailHeader img {
@@ -2251,6 +2257,7 @@
 
 .registrationHint a,
 .inlineContactLink {
+  position: relative;
   padding: 0;
   border: 0;
   color: inherit;
@@ -2259,6 +2266,13 @@
   text-underline-position: from-font;
   background: transparent;
   cursor: pointer;
+}
+
+.registrationHint a::before,
+.inlineContactLink::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
 .registrationDisclosure {
@@ -2430,7 +2444,9 @@
 
 .subsectionTitle {
   margin: 0 0 10px;
-  font-size: 17px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
 }
 
 .orderMethods .orderMethodTop > p {
@@ -2511,7 +2527,8 @@
 .sectionFootnote {
   margin: 16px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .dealOverview {
@@ -2685,15 +2702,17 @@
 .paymentFlow {
   display: flex;
   width: 100%;
+  min-width: 0;
   align-items: center;
   gap: 12px;
 }
 
 .paymentFlow > div {
-  width: 220px;
-  height: 98px;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: auto;
   min-height: 98px;
-  flex: 0 0 220px;
   padding: 16px;
   border: 0;
   border-radius: 12px;
@@ -2735,11 +2754,13 @@
 
 .paymentReceivers {
   display: flex;
-  width: 220px !important;
+  width: 0 !important;
   height: auto !important;
+  min-width: 0 !important;
   min-height: 0 !important;
-  flex: 0 0 220px !important;
+  flex: 1 1 0 !important;
   flex-direction: column;
+  align-self: stretch;
   gap: 12px;
   border: 0 !important;
   padding: 0 !important;
@@ -2749,7 +2770,8 @@
 
 .paymentReceivers > span {
   display: flex;
-  width: 220px;
+  width: 100%;
+  min-width: 0;
   flex-direction: column;
   gap: 4px;
   padding: 16px;
@@ -2777,13 +2799,14 @@
 .paymentFacts {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 16px;
   margin: 20px 0 0;
   padding: 20px 22px;
   border-radius: 12px;
   color: var(--secondary);
   list-style: none;
-  font-size: 12px;
+  font-size: 15px;
+  line-height: 22px;
   background: #fff;
   box-shadow: 0 0 4px rgba(16, 24, 40, 0.05);
 }
@@ -2806,11 +2829,12 @@
 
 .documentGrid article {
   display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
   gap: 12px;
-  padding: 24px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 16px;
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 0 2px rgba(16, 24, 40, 0.06);
@@ -2818,12 +2842,21 @@
 
 .documentGrid article > span {
   display: flex;
+  flex: 0 0 40px;
   width: 40px;
   height: 40px;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
   background: #f3f4f6;
+}
+
+.documentGrid article > div {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .documentGrid h3 {
@@ -3105,9 +3138,10 @@
     position: sticky;
     top: 62px;
     z-index: auto;
+    max-height: calc(100dvh - 62px);
     margin-bottom: 0;
-    padding: 0;
-    overflow: visible;
+    padding: 0 0 16px;
+    overflow: hidden;
     border-radius: 0;
   }
 
@@ -3140,7 +3174,8 @@
   display: flex;
   align-items: flex-start;
   gap: 20px;
-  min-height: 112px;
+  height: auto;
+  min-height: 0;
   padding: 20px 24px;
   border-top: 1px solid #eaeaea;
 }
@@ -3425,8 +3460,10 @@
 .contactForm input,
 .contactForm select,
 .contactForm textarea {
+  box-sizing: border-box;
+  height: 44px;
   min-height: 44px;
-  padding: 11px 14px;
+  padding: 9px 14px;
   border: 1px solid #ddd;
   border-radius: 10px;
   color: #171717;
@@ -3452,8 +3489,9 @@
 }
 
 .contactForm textarea {
+  height: 120px;
   min-height: 120px;
-  padding-top: 12px;
+  padding: 12px 14px;
 }
 
 .contactForm input:hover,
@@ -3499,10 +3537,13 @@
 }
 
 .contactForm .topicSelectTrigger {
+  box-sizing: border-box;
   display: flex;
+  align-items: center;
   width: 100%;
   height: 44px;
-  padding: 11px 14px;
+  min-height: 44px;
+  padding: 9px 14px;
   border: 1px solid #ddd;
   border-radius: 10px;
   justify-content: space-between;
@@ -3669,6 +3710,7 @@
   .topicSheetOptionSelected {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
     width: 100%;
     padding: 13px 12px;
@@ -3689,6 +3731,7 @@
   }
 
   .topicSheetOptionSelected img {
+    margin-left: auto;
     flex: 0 0 auto;
   }
 }
@@ -3794,7 +3837,9 @@
 
 .consent a {
   color: inherit;
+  text-decoration: underline;
   text-underline-offset: 2px;
+  text-underline-position: from-font;
 }
 
 .contactForm > button {
@@ -3875,13 +3920,13 @@
   .faqItem summary {
     min-height: 56px;
     padding: 16px;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 22px;
   }
 
   .faqItem p {
     padding: 0 16px 16px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .contactForm {
@@ -4165,11 +4210,16 @@
     padding-left: 28px;
   }
 
-  .mobileTocLinkActive,
-  .mobileTocRoleActive {
+  .mobileTocLinkActive {
     color: #fff;
     font-weight: 500;
     background: #37bd85;
+  }
+
+  .mobileTocRoleActive {
+    color: #fff;
+    font-weight: 500;
+    background: var(--role-color);
   }
 
   .mobileTocRole img,
@@ -4218,7 +4268,7 @@
   }
 
   .section {
-    scroll-margin-top: calc(var(--how-it-works-header-offset, 56px) + 68px);
+    scroll-margin-top: calc(var(--how-it-works-header-offset, 56px) + 86px);
   }
 
   .sectionHeader {
@@ -4232,7 +4282,13 @@
   }
 
   .sectionHeader h2,
-  .sectionHeader:has(.eyebrow) h2,
+  .sectionHeader:has(.eyebrow) h2 {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
   .bottomCta h2 {
     font-size: 24px;
     line-height: 30px;
@@ -4255,11 +4311,18 @@
   }
 
   .serviceSteps a {
+    position: relative;
     grid-column: 2;
     justify-content: flex-start;
     min-height: 0;
     margin: 0;
     padding: 0;
+  }
+
+  .serviceSteps a::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
   }
 
   .registrationCards {
@@ -4322,8 +4385,7 @@
 
   .roleDetailHeader {
     align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
+    flex-direction: row;
   }
 
   .roleDetailHeader h2,
@@ -4518,6 +4580,68 @@
 }
 
 @media (max-width: 767px) {
+  .breadcrumbs {
+    margin-bottom: 32px;
+  }
+
+  .heroCopy {
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .sectionHeading {
+    gap: 16px;
+  }
+
+  .sectionHeader p {
+    margin-top: 0;
+  }
+
+  .stepCopy {
+    gap: 8px;
+  }
+
+  .issueSteps p {
+    margin-top: 8px;
+  }
+
+  .roleDetailHeader {
+    gap: 12px;
+  }
+
+  .roleDetailHeader > div {
+    gap: 12px;
+  }
+
+  .rolePartners article {
+    gap: 8px;
+  }
+
+  .approvalTableRow {
+    gap: 8px;
+  }
+
+  .orderTypeField {
+    gap: 8px;
+  }
+
+  .dealCard header {
+    gap: 8px;
+  }
+
+  .dealStageCopy {
+    gap: 8px;
+  }
+
+  .trustInfoCard {
+    gap: 8px;
+  }
+
+  .bottomCta > div {
+    align-items: stretch;
+    gap: 16px;
+  }
+
   .roleCards,
   .documentGrid {
     grid-template-columns: 1fr;
@@ -4553,10 +4677,6 @@
     width: 100%;
   }
 
-  .bottomCta > div {
-    align-items: stretch;
-  }
-
   .bottomCtaActions {
     width: 100%;
     flex-direction: column;
@@ -4566,5 +4686,77 @@
   .bottomCta .bottomCtaActions a,
   .bottomCta .bottomCtaActions a:last-child {
     width: 100%;
+  }
+
+  .heroCopy h1 {
+    line-height: 0.96;
+  }
+
+  .bottomCta h2 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .bottomCta p {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .paymentFacts {
+    font-size: 15px;
+    line-height: 1.2;
+    gap: 16px;
+  }
+
+  .faqItem summary,
+  .faqItem p {
+    font-size: 15px;
+  }
+
+  .sectionHeader h2,
+  .sectionHeader:has(.eyebrow) h2,
+  .roleCard strong,
+  .roleDetailHeader h2,
+  .roleDetailHeader h3,
+  .orderMethods h3,
+  .subsectionTitle,
+  .stepCopy strong,
+  .issueSteps h3,
+  .documentGrid h3,
+  .trustInfoCard h3,
+  .registrationCards h3,
+  .registrationInfo h3,
+  .dealCard h3,
+  .orderTypeHeader h3,
+  .paymentFlow h3,
+  .rolePartners h5,
+  .faqItem summary,
+  .eyebrow,
+  .dealCard header > span,
+  .orderTypeField span {
+    line-height: 1.1;
+  }
+
+  .heroCopy p,
+  .sectionHeader p,
+  .stepCopy small,
+  .issueSteps p,
+  .roleDetailHeader p,
+  .rolePartners p,
+  .roleCard small,
+  .roleWorkflow li p,
+  .trustInfoCard p,
+  .documentGrid p,
+  .orderTypeField p,
+  .registrationInfo p,
+  .registrationCards p,
+  .orderMethods p,
+  .dealTableRow,
+  .dealStageCopy,
+  .faqItem p,
+  .bottomCta p,
+  .approvalTableRow,
+  .infoBanner p {
+    line-height: 1.2;
   }
 }

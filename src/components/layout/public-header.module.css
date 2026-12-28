@@ -73,8 +73,8 @@
 
 .searchWrap {
   display: none;
-  flex: 1 1 140px;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: 80px;
   max-width: 280px;
   margin-left: auto;
 }
@@ -367,7 +367,8 @@
 @media (min-width: 768px) {
   .searchWrap {
     display: block;
-    flex: 1 1 160px;
+    flex: 1 1 0;
+    min-width: 80px;
     max-width: 240px;
   }
 
@@ -392,14 +393,16 @@
   .nav {
     display: flex;
     min-width: 0;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     flex-wrap: nowrap;
+    flex-shrink: 0;
   }
 
   .searchWrap {
     display: none;
+    min-width: 80px;
     max-width: 280px;
-    flex: 0 1 280px;
+    flex: 1 1 0;
   }
 
   .headerAuth .searchWrap {
@@ -421,15 +424,9 @@
   }
 }
 
-@media (min-width: 1800px) {
-  .inner {
-    max-width: 1760px;
-  }
-}
-
 @media (min-width: 1920px) {
   .inner {
-    max-width: 1920px;
+    padding-inline: 0;
   }
 }
 
@@ -437,7 +434,9 @@
   .inner {
     padding-inline: 24px;
   }
+}
 
+@media (max-width: 1279px) {
   .row {
     flex-wrap: wrap;
   }

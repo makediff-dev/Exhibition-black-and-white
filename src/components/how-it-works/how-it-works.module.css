@@ -10,6 +10,12 @@
   padding-inline: 48px;
 }
 
+@media (min-width: 1920px) {
+  .container {
+    padding-inline: 0;
+  }
+}
+
 .hero {
   padding: 48px 0 8px;
 }

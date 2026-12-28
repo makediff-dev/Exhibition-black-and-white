@@ -110,15 +110,9 @@
   transform: translateX(-50%);
 }
 
-@media (min-width: 1800px) {
-  .inner {
-    max-width: 1760px;
-  }
-}
-
 @media (min-width: 1920px) {
   .inner {
-    max-width: 1920px;
+    padding-inline: 0;
   }
 }
 

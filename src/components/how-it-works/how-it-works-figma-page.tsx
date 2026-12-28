@@ -593,7 +593,10 @@ function ManagerContactForm({
             required
           />
           <span>
-            Согласен на обработку <Link href="/legal/privacy">персональных данных</Link>
+            Согласен на обработку{" "}
+            <Link href="/legal/privacy" onClick={(event) => event.stopPropagation()} rel="noopener noreferrer" target="_blank">
+              персональных данных
+            </Link>
           </span>
         </label>
         {errors.consent ? (
@@ -626,14 +629,15 @@ export function HowItWorksFigmaPage() {
     setContactModalOpen(true);
   };
 
-  const stickyOffset = useCallback(() => {
+  const stickyChrome = useCallback(() => {
     const compact = window.matchMedia("(max-width: 1180px)").matches;
-    const headerHidden = document.documentElement.classList.contains("how-it-works-header-hidden");
     const phone = window.matchMedia("(max-width: 767px)").matches;
-    const headerH = compact ? (headerHidden ? 0 : phone ? 56 : 62) : 0;
-    const toc = document.querySelector<HTMLElement>(`.${styles.mobileTocTrigger}`);
-    const tocH = compact ? toc?.offsetHeight ?? 60 : 0;
-    return headerH + tocH;
+    const headerHidden = document.documentElement.classList.contains("how-it-works-header-hidden");
+    const headerH = compact && !headerHidden ? (phone ? 56 : 62) : 0;
+    const toc = document.querySelector<HTMLElement>(`.${styles.mobileToc}`);
+    const tocVisible = Boolean(toc && getComputedStyle(toc).display !== "none");
+    const tocH = compact && tocVisible ? toc?.offsetHeight ?? 0 : 0;
+    return { headerH, tocH };
   }, []);
 
   const scrollToPageSection = useCallback(
@@ -646,11 +650,18 @@ export function HowItWorksFigmaPage() {
       window.setTimeout(() => {
         const el = document.getElementById(id);
         if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY - stickyOffset() - 8;
+        const { headerH, tocH } = stickyChrome();
+        const sectionY = el.getBoundingClientRect().top + window.scrollY;
+        const gap = 24;
+        const withHeader = headerH + tocH + gap;
+        let top = sectionY - withHeader;
+        if (top > 56) {
+          top = sectionY - (tocH + gap);
+        }
         window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
       }, 80);
     },
-    [stickyOffset],
+    [stickyChrome],
   );
 
   useEffect(() => {
@@ -830,7 +841,7 @@ export function HowItWorksFigmaPage() {
                     </div>
                     <nav aria-label="Разделы страницы">
                       {navigation.map(([id, label]) => {
-                        const isSectionActive = activeSection === id && id !== "roles";
+                        const isSectionActive = activeSection === id;
                         const onSectionClick = (event: MouseEvent<HTMLAnchorElement>) => {
                           event.preventDefault();
                           scrollToPageSection(id);
@@ -858,6 +869,7 @@ export function HowItWorksFigmaPage() {
                                         setActiveRole(role.id);
                                         scrollToPageSection("roles");
                                       }}
+                                      style={{ "--role-color": role.color } as CSSProperties}
                                     >
                                       <img
                                         src={
@@ -1366,8 +1378,10 @@ export function HowItWorksFigmaPage() {
                   <span>
                     <img src="/how-it-works/documents-file-exact.svg" alt="" width={20} height={20} />
                   </span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
                 </article>
               ))}
             </div>

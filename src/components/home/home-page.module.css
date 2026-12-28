@@ -12,7 +12,7 @@
   --color-footer: #1a8f8f;
   --radius-card: 14px;
   --radius-button: 10px;
-  --home-gutter: 64px;
+  --home-gutter: 48px;
   --arrow-from-screen: 5px;
   --arrow-edge: calc(var(--arrow-from-screen) - var(--home-gutter));
   background: #fcfcfc;
@@ -21,8 +21,6 @@
 
 .contentFrame {
   width: 100%;
-  max-width: 1920px;
-  margin-inline: auto;
 }
 
 .container {
@@ -33,19 +31,12 @@
 }
 
 .containerInner {
-  width: 100%;
-  max-width: 1344px;
-  margin: 0 auto;
-  padding-inline: 16px;
+  display: contents;
 }
 
-@media (min-width: 1800px) {
+@media (min-width: 1920px) {
   .container {
-    max-width: 1760px;
-  }
-
-  .containerInner {
-    max-width: 1680px;
+    padding-inline: 0;
   }
 }
 
@@ -153,16 +144,6 @@
 .scrollRow:has(.categoryCard) {
   --scroll-card-image-height: 176px;
   --scroll-visible-cards: 5;
-}
-
-@media (min-width: 1920px) {
-  .container {
-    max-width: none;
-  }
-
-  .containerInner {
-    max-width: none;
-  }
 }
 
 .scrollTrack .categoryCard {
@@ -834,8 +815,8 @@
 
 .heroTitle {
   margin: 0 0 16px;
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1;
+  font-size: 72px;
+  line-height: 72px;
   font-weight: 700;
   letter-spacing: -0.03em;
 }
@@ -847,9 +828,9 @@
 .heroSubtitle {
   margin: 0 auto;
   max-width: 760px;
-  font-size: 16px;
-  line-height: 1.45;
-  color: #737373;
+  font-size: 18px;
+  line-height: 26px;
+  color: #525252;
 }
 
 .heroGuestActions {
@@ -892,7 +873,7 @@
   border: 1px solid #dddddd;
   background: #fff;
   color: #101828;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .heroLoginButton:hover {
@@ -1002,12 +983,7 @@
 }
 
 .audienceSection {
-  padding-block: 80px 0;
-}
-
-.audienceSection .containerInner {
-  max-width: none;
-  padding-inline: 0;
+  padding-block: 0;
 }
 
 .audienceSectionTitle {
@@ -1020,7 +996,7 @@
 
 .audienceGrid {
   display: grid;
-  gap: 24px;
+  gap: 32px;
 }
 
 .audienceRow {
@@ -1036,23 +1012,27 @@
 
 .audienceMedia {
   position: relative;
-  height: 240px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 822 / 240;
   overflow: hidden;
   border-radius: 20px;
 }
 
 .audienceMediaPhoto {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   border-radius: 20px;
 }
 
 .audiencePanel {
   display: flex;
-  height: 240px;
+  height: auto;
   min-width: 0;
   flex-direction: column;
   justify-content: space-between;
@@ -1404,15 +1384,15 @@
 
 .howStepDivider {
   width: 1px;
-  height: 28px;
+  height: 44px;
   flex: 0 0 auto;
   background: #e2e4e9;
 }
 
 .howStepIcon {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -1724,8 +1704,8 @@
 .ctaTitle {
   margin: 0;
   max-width: 900px;
-  font-size: clamp(32px, 4vw, 52px);
-  line-height: 1.1;
+  font-size: 56px;
+  line-height: 60px;
   font-weight: 700;
   letter-spacing: -1.2px;
   color: #fff;
@@ -1797,8 +1777,7 @@
     --home-gutter: 40px;
   }
 
-  .container,
-  .containerInner {
+  .container {
     min-width: 0;
   }
 
@@ -1943,7 +1922,8 @@
 
   .audienceMedia {
     width: 100%;
-    height: 220px;
+    height: auto;
+    aspect-ratio: 822 / 240;
   }
 
   .workFormatsRow {
@@ -1996,17 +1976,13 @@
     padding-inline: 16px;
   }
 
-  .containerInner {
-    padding-inline: 0;
-  }
-
   .audienceSection {
-    padding-block: 40px 0;
+    padding-block: 0;
   }
 
   .audienceSectionTitle {
     font-size: 24px;
-    line-height: 30px;
+    line-height: 1.1;
     margin-bottom: 16px;
   }
 
@@ -2025,6 +2001,7 @@
     order: -1;
     width: 100%;
     height: 160px;
+    aspect-ratio: auto;
     border-radius: 20px;
   }
 
@@ -2137,7 +2114,8 @@
   }
 
   .quickActionsTitle {
-    font-size: 22px;
+    font-size: 24px;
+    line-height: 1.1;
     margin-bottom: 16px;
   }
 
@@ -2173,7 +2151,8 @@
   }
 
   .sectionTitle {
-    font-size: 22px;
+    font-size: 24px;
+    line-height: 1.1;
   }
 
   .sectionTitleDesktop {
@@ -2194,7 +2173,7 @@
 
   .howItWorksTitle {
     font-size: 24px;
-    line-height: 30px;
+    line-height: 1.1;
     letter-spacing: -0.56px;
   }
 
@@ -2380,11 +2359,11 @@
   }
 
   .sectionCards {
-    margin-bottom: 48px;
+    margin-bottom: 56px;
   }
 
   .sectionCompact {
-    margin-bottom: 48px;
+    margin-bottom: 56px;
   }
 
   .section {
@@ -2392,11 +2371,12 @@
   }
 
   .faqSection {
-    padding-block: 130px;
+    padding-block: 64px;
   }
 
   .faqTitle {
-    font-size: 28px;
+    font-size: 24px;
+    line-height: 1.1;
   }
 
   .faqSummary {
@@ -2420,8 +2400,8 @@
   }
 
   .ctaTitle {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: 24px;
+    line-height: 1.1;
     letter-spacing: -0.4px;
   }
 
@@ -2515,7 +2495,7 @@
 }
 
 .promoSection {
-  margin-bottom: 64px;
+  margin-bottom: 80px;
 }
 
 .promoSlide {
@@ -2869,6 +2849,7 @@
   border: 0;
   outline: none;
   background: transparent;
+  font-family: inherit;
   font-size: 16px;
   color: #171717;
 }
@@ -2968,7 +2949,7 @@
 
   .seekTitle {
     font-size: 24px;
-    line-height: 30px;
+    line-height: 1.1;
     letter-spacing: -0.56px;
     margin-bottom: 16px;
   }
@@ -3057,7 +3038,7 @@
 
   .filtersRow {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
 
@@ -3066,21 +3047,24 @@
     display: flex;
     align-items: center;
     flex: none;
-    width: auto;
+    width: 100%;
     min-width: 0;
     max-width: none;
-    height: 40px;
-  }
-
-  .filterSelectWrap:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+    height: 32px;
   }
 
   .filterSelect {
-    height: 40px;
-    padding: 0 36px 0 14px;
-    font-size: 14px;
-    line-height: 40px;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 24px 0 10px;
+    font-size: 13px !important;
+    line-height: 32px;
+  }
+
+  .filterSelectIcon {
+    width: 14px;
+    height: 14px;
+    right: 8px;
   }
 
   .filterSelectSizer {
@@ -3096,6 +3080,6 @@
 
   .sectionTitle {
     font-size: 24px;
-    line-height: 30px;
+    line-height: 1.1;
   }
 }
